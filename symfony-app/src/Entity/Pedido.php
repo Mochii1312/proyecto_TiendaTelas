@@ -33,9 +33,13 @@ class Pedido
     #[ORM\OneToMany(targetEntity: DetallePedido::class, mappedBy: 'pedido', cascade: ['persist', 'remove'])]
     private Collection $detallesPedido;
 
+    #[ORM\OneToMany(targetEntity: Pago::class, mappedBy: 'pedido', cascade: ['persist', 'remove'])]
+    private Collection $pagos;
+
     public function __construct()
     {
         $this->detallesPedido = new ArrayCollection();
+        $this->pagos = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -109,6 +113,33 @@ class Pedido
         if ($this->detallesPedido->removeElement($detallePedido)) {
             if ($detallePedido->getPedido() === $this) {
                 $detallePedido->setPedido(null);
+            }
+        }
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pago>
+     */
+    public function getPagos(): Collection
+    {
+        return $this->pagos;
+    }
+
+    public function addPago(Pago $pago): static
+    {
+        if (!$this->pagos->contains($pago)) {
+            $this->pagos->add($pago);
+            $pago->setPedido($this);
+        }
+        return $this;
+    }
+
+    public function removePago(Pago $pago): static
+    {
+        if ($this->pagos->removeElement($pago)) {
+            if ($pago->getPedido() === $this) {
+                $pago->setPedido(null);
             }
         }
         return $this;
