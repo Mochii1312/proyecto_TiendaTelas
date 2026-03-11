@@ -1,0 +1,10 @@
+.git
+.gitignore
+var/cache/*
+var/log/*
+vendor/
+node_modules/
+.env.local
+.env.*.local
+docker/
+README.md

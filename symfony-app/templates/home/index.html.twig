@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bienvenido{% endblock %}
+
+{% block body %}
+<div style="margin: 50px auto; max-width: 800px; text-align: center; font-family: Arial, sans-serif;">
+    <h1>¡Bienvenido a Symfony!</h1>
+    <p>Tu aplicación Symfony está funcionando correctamente.</p>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 8px;">
+        <h2>Próximos pasos:</h2>
+        <ul style="list-style: none; padding: 0;">
+            <li>✅ Symfony instalado</li>
+            <li>✅ Doctrine ORM configurado</li>
+            <li>✅ Twig templates listos</li>
+            <li>✅ Sistema de seguridad activo</li>
+            <li>✅ Maker Bundle para generar código</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <p><strong>Comandos útiles:</strong></p>
+        <code style="display: block; background: #333; color: #fff; padding: 10px; border-radius: 5px; margin: 10px 0;">
+            php bin/console make:controller<br>
+            php bin/console make:entity<br>
+            php bin/console doctrine:migrations:migrate
+        </code>
+    </div>
+</div>
+{% endblock %}
